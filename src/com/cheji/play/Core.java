@@ -361,7 +361,11 @@ public final class Core {
         return tag.regionMatches(true, 0, "v", 0, 1) ? tag.substring(1) : tag;
     }
 
-    /** Numeric segment compare; returns >0 when b is newer than a. */
+    /**
+     * Numeric segment compare; returns >0 when b is newer than a.
+     * 符號方向是契约的一部分：7 個呼叫端一律寫 `cmpVersion(裝的, 發佈的) > 0` 判斷「可更新」，
+     * 只在單一版本的 Release 下看不出來，必須有兩版以上才會暴露。
+     */
     public static int cmpVersion(String a, String b) {
         if (a == null || b == null) {
             return 0;
@@ -373,7 +377,7 @@ public final class Core {
             long va = i < pa.length && pa[i].length() > 0 ? parse(pa[i]) : 0;
             long vb = i < pb.length && pb[i].length() > 0 ? parse(pb[i]) : 0;
             if (va != vb) {
-                return va < vb ? -1 : 1;
+                return va < vb ? 1 : -1;
             }
         }
         return 0;

@@ -1,5 +1,5 @@
 /* 社群官網產生器：docs/content.json 是五種語言唯一的文字來源，一份模板渲出五個 index.html。
-   跟 L.java 同一個道理——加一门語言是加一組欄位，不是複製一份頁面。
+   跟 L.java 同一個道理——加一門語言是加一組欄位，不是複製一份頁面。
 
    node scripts/build_site.cjs
 
