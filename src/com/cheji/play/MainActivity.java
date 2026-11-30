@@ -13,13 +13,17 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListAdapter;
+import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
@@ -1106,7 +1110,10 @@ public class MainActivity extends android.app.Activity {
         return live != null ? live : sp.getString(labelKey(slot), pkg);
     }
 
-    /** 挑 App 的清單：每列左邊直接顯示那個 App 的圖示；只負責「放哪個進來」，移除是長按那張卡的事，不在這裡重複。 */
+    /**
+     * 挑 App 的清單：每列左邊直接顯示那個 App 的圖示；只負責「放哪個進來」，移除是長按那張卡的事，不在這裡重複。
+     * 車機隨随便便就裝幾十支，所以清單上方先給一個搜尋框，打字即過濾。
+     */
     private void showAppPicker(final SharedPreferences sp, final int slot, String currentLabel) {
         String[][] apps = Core.launchableApps(this);
         if (apps.length == 0) {
@@ -1116,20 +1123,27 @@ public class MainActivity extends android.app.Activity {
         }
         final List<CharSequence> names = new ArrayList<CharSequence>();
         final List<String> pkgs = new ArrayList<String>();
+        final List<String> hay = new ArrayList<String>();
         for (String[] a : apps) {
             names.add(a[0]);
             pkgs.add(a[1]);
+            hay.add((a[0] + " " + a[1]).toLowerCase(Locale.ROOT));
+        }
+        final List<Integer> shown = new ArrayList<Integer>();
+        for (int i = 0; i < names.size(); i++) {
+            shown.add(i);
         }
         final int textColor = Core.Ui.color(this, R.attr.cpText);
-        ListAdapter adapter = new BaseAdapter() {
+        final int dimColor = Core.Ui.color(this, R.attr.cpTextDim);
+        final BaseAdapter adapter = new BaseAdapter() {
             @Override
             public int getCount() {
-                return names.size();
+                return shown.size();
             }
 
             @Override
             public Object getItem(int position) {
-                return names.get(position);
+                return names.get(shown.get(position));
             }
 
             @Override
@@ -1140,6 +1154,7 @@ public class MainActivity extends android.app.Activity {
             /** 左邊是該 App 自己的圖示；查不到才退回系統預設圖示，名稱起點位置不會跟著跑。 */
             @Override
             public View getView(int position, View reuse, ViewGroup parent) {
+                final int i = shown.get(position);
                 boolean fresh = !(reuse instanceof LinearLayout);
                 LinearLayout row = fresh ? new LinearLayout(MainActivity.this) : (LinearLayout) reuse;
                 if (fresh) {
@@ -1160,29 +1175,115 @@ public class MainActivity extends android.app.Activity {
                     row.addView(iv);
                     row.addView(tv);
                 }
-                Drawable icon = Core.appIcon(MainActivity.this, pkgs.get(position));
+                Drawable icon = Core.appIcon(MainActivity.this, pkgs.get(i));
                 ((ImageView) row.getChildAt(0)).setImageDrawable(icon != null ? icon
                         : getResources().getDrawable(android.R.drawable.sym_def_app_icon));
                 TextView label = (TextView) row.getChildAt(1);
-                label.setText(names.get(position));
+                label.setText(names.get(i));
                 label.setTextColor(textColor);
                 return row;
             }
         };
-        new android.app.AlertDialog.Builder(this)
+
+        EditText query = new EditText(this);
+        query.setSingleLine(true);
+        query.setHint(L.t("搜尋 App 名稱"));
+        query.setTextSize(16);
+        query.setTextColor(textColor);
+        query.setHintTextColor(dimColor);
+        int pad = Core.Ui.dp(this, 13);
+        query.setPadding(pad, pad, pad, pad);
+        query.setBackground(Core.Ui.shape(this, Core.Ui.color(this, R.attr.cpSurfaceAlt), 10f,
+                Core.Ui.color(this, R.attr.cpOutline), 1));
+
+        final ListView list = new ListView(this);
+        list.setAdapter(adapter);
+        list.setDivider(null);
+        list.setDividerHeight(0);
+        list.setVerticalScrollBarEnabled(false);
+        list.setFastScrollEnabled(false);
+        query.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable e) {
+                filterApps(shown, hay, e == null ? "" : e.toString());
+                adapter.notifyDataSetChanged();
+                list.setSelection(0);
+            }
+        });
+
+        TextView none = new TextView(this);
+        none.setText(L.t("找不到符合的 App"));
+        none.setTextSize(14);
+        none.setTextColor(dimColor);
+        none.setGravity(android.view.Gravity.CENTER);
+        none.setVisibility(View.GONE);
+        list.setEmptyView(none);
+
+        int inset = Core.Ui.dp(this, 24);
+        int side = ViewGroup.LayoutParams.MATCH_PARENT;
+        LinearLayout sheet = new LinearLayout(this);
+        sheet.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams qlp = new LinearLayout.LayoutParams(side, ViewGroup.LayoutParams.WRAP_CONTENT);
+        qlp.leftMargin = inset;
+        qlp.rightMargin = inset;
+        sheet.addView(query, qlp);
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(side, Core.Ui.dp(this, 46));
+        nlp.leftMargin = inset;
+        nlp.rightMargin = inset;
+        sheet.addView(none, nlp);
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(side, listHeight());
+        llp.topMargin = Core.Ui.dp(this, 6);
+        sheet.addView(list, llp);
+
+        final android.app.AlertDialog[] box = new android.app.AlertDialog[1];
+        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View v, int position, long id) {
+                int i = shown.get(position);
+                String pkg = pkgs.get(i);
+                String live = Core.appLabel(MainActivity.this, pkg);
+                sp.edit().putString(pkgKey(slot), pkg)
+                        .putString(labelKey(slot), live != null ? live : names.get(i).toString()).apply();
+                rebuildCards();
+                box[0].dismiss();
+            }
+        });
+        box[0] = new android.app.AlertDialog.Builder(this)
                 .setTitle(L.t(currentLabel == null ? "第 " + slot + " 欄：選一個 App"
                         : "第 " + slot + " 欄換下一個（目前是 " + currentLabel + "）"))
-                .setAdapter(adapter, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface d, int which) {
-                        String pkg = pkgs.get(which);
-                        String live = Core.appLabel(MainActivity.this, pkg);
-                        sp.edit().putString(pkgKey(slot), pkg)
-                                .putString(labelKey(slot), live != null ? live : names.get(which).toString()).apply();
-                        rebuildCards();
-                    }
-                })
+                .setView(sheet)
+                .setNegativeButton(L.t("取消"), null)
                 .show();
+        if (box[0].getWindow() != null) {
+            // 鍵盤出現時整層往上推，固定高度的清單才不會被輸入法蓋住最下面幾列。
+            box[0].getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+        }
+    }
+
+    /** 搜尋框的過濾：空白＝列全部，否則名稱或套件名含那段輸入就留（不分大小寫）。 */
+    private static void filterApps(List<Integer> shown, List<String> hay, String raw) {
+        String key = raw.trim().toLowerCase(Locale.ROOT);
+        shown.clear();
+        for (int i = 0; i < hay.size(); i++) {
+            if (key.length() == 0 || hay.get(i).contains(key)) {
+                shown.add(i);
+            }
+        }
+    }
+
+    /** 清單高度：上限 400dp，但不超過畫面高度的 46%，搜尋框與標題才不會被擠出畫面。 */
+    private int listHeight() {
+        int cap = Core.Ui.dp(this, 400);
+        int fit = (int) (getResources().getDisplayMetrics().heightPixels * 0.46f);
+        return Math.min(cap, fit);
     }
 
     /** 長按已加入的卡＝換一個／移除，兩個動作都在這裡，設定頁不再重複。 */

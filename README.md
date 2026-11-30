@@ -33,6 +33,10 @@ Android 車機用的 CarPlay／Android Auto 下載與啟動入口。一個離線
 | --- |
 | [![手動欄位未放與已放對比](docs/screenshots/09_手動欄位_未放與已放對比.png)](docs/screenshots/09_手動欄位_未放與已放對比.png) |
 
+| 選 App 的清單：還沒輸入 → 打了「導航」→ 一個都不剩 |
+| --- |
+| [![選App清單搜尋框](docs/screenshots/10_選App清單搜尋框.png)](docs/screenshots/10_選App清單搜尋框.png) |
+
 示意圖是依 `res/` 裡的實際色值與版面用 Chrome 渲出來的對照圖，不是設計稿；
 但**沒有裝上車機驗證過**（見最後一段）。
 下排兩張手動欄位示範的是「導航王 TM」（`com.kingwaytek.naviking.telemetrics`）與「神盾測速照相」
@@ -45,6 +49,7 @@ Android 車機用的 CarPlay／Android Auto 下載與啟動入口。一個離線
 - 主畫面兩排卡片：上排是 DiPlay（CarPlay）與 DiAuto（Android Auto），下排是 Google Maps 快捷鈕與你自己挑的 1–2 個 App。
 - 每天檢查一次 GitHub Releases 的最新版，**不跳任何提醒畫面**；有新版只在右上角 ⋮ 亮起紅點，實際下載與更新一律從 ⋮ 選單裡那幾列執行。
 - 卡片本身「就是動作」：沒裝就下載，已裝就開啟；長按才出現取消下載／換 App／移除。
+- 手動欄位選 App 的清單上方有搜尋框，打字即過濾（名稱與套件名都比對）；車機裝幾十支時不用一列一列找。
 - 下載好的 APK 交給車機自己的安裝程式（透過 `ApkProvider`，不用 FileProvider 的 androidx 版本）。
 - 冷開機進主畫面時先蓋一層載入動畫，首輪排版一跑完就整層淡出（見下一節）。
 
@@ -105,6 +110,21 @@ Android 車機用的 CarPlay／Android Auto 下載與啟動入口。一個離線
 上面 01／02 那兩張主畫面示意圖裡，Maps 那一格畫的是**查不到 Google Maps 時的內建圖釘**；
 車機真的裝了 Maps，那一格會換成 Maps 自己的圖（跟下排手動欄位同樣的滿版畫法）。
 
+## 選 App 的清單
+
+`MainActivity.showAppPicker()` 是手動欄位唯一的入口：空卡片點一下、已放 App 的卡長按選「換下一個 App」，
+兩個都進同一個對話框，不做第二份清單。
+
+- 清單上面一顆搜尋框：`afterTextChanged` → `filterApps()` 把「名稱 ＋ 空格 ＋ 套件名」小寫之後比 `contains`，
+  所以打 `map`、`maps`、`com.google.android.apps.maps`、`地圖` 都掃得到同一支。
+- 過濾只動一個 `List<Integer> shown`（索引表），`names`／`pkgs` 兩條來源不動，
+  所以點下去取的還是那支 App 現在的名字與套件名，跟畫面上列到第幾列無關。
+- 過濾完 `setSelection(0)` 回到第一列；一個都不剩時 `setEmptyView()` 顯示「找不到符合的 App」，不會是空白一格。
+- 清單高度 `min(400dp, 畫面高 × 0.46)`：再高的車機也不会把搜尋框與標題擠出畫面；
+  鍵盤出現時對話框走 `SOFT_INPUT_ADJUST_PAN` 整層上移，固定高度的清單才不會被輸入法蓋住。
+- 每一列左邊還是那套 App 自己的圖示（`Core.appIcon()`），查得到圖、查不到名稱的欄位不會出現在這裡：
+  `Core.launchableApps()` 只列 `CATEGORY_LAUNCHER` 有回報的 App，並把本 App 自己排除。
+
 ## 右上角選單的排序
 
 查詢 → 兩個社群專案 → 本 App 自己 → 設定類，一共 9 列：
@@ -140,7 +160,7 @@ App 名稱、品牌名（車機Play／DiPlay／DiAuto）與車機上那套 App �
 
 ## 版號顯示
 
-已安裝的 APK 一律顯示成 `version_name(version_code)`，例如 `1.0(1)`。實作是 `Core.dispVersion()`，
+已安裝的 APK 一律顯示成 `version_name(version_code)`，例如 `1.1(2)`。實作是 `Core.dispVersion()`，
 畫面上 10 個顯示點都走它：兩排卡片的狀態列、快捷鈕卡片的狀態列、右上角選單的「下載 …」／「更新 …」列、
 檢查結果對話框、以及網站與功能說明頁那三組的狀態。
 
@@ -153,6 +173,13 @@ App 名稱、品牌名（車機Play／DiPlay／DiAuto）與車機上那套 App �
 手動快捷鈕卡片的「長按可換／移除」提示**固定另起一列**，不接在版號後面：四段式版號再帶七位數 code
 這種長度跟提示排在同一列時會從提示中間折斷（斷成「長按可換／」＋「移除」），所以狀態列設計成兩列——
 『已安裝 …』／『長按可換／移除』，不管版號多長都一樣。代價是下排卡片多 19dp，說明文字因此更往下推——它本來就在 `ScrollView` 裡，捲動即可看全。
+
+## 版本沿革
+
+| 版號 | 這版改了什麼 |
+| --- | --- |
+| `1.0(1)` | 初版：DiPlay／DiAuto 的下載與啟動、Google Maps 快捷鈕＋1–2 欄自訂快捷鈕、每日查版號只亮右上角紅點、五語介面、明暗主題、1.5 秒載入動畫。 |
+| `1.1(2)` | 選 App 的清單加上搜尋框（名稱與套件名都比對、打字即過濾、一個都不剩時有提示）；其餘功能與 `1.0(1)` 相同。 |
 
 ## 免責
 
@@ -181,7 +208,7 @@ DiPlay／DiAuto 各有一頁 GitHub Pages 社群官網，本專案同一個形�
   之後改完 `docs/content.json` 跑一次 `node scripts/build_site.cjs`，push 到 `main` 官網就跟著更新。
 - **App 端同一個位置**：「網站與功能說明」頁裡「車機Play（本 App）」那組的第一列就是這個官網，
   跟 DiPlay／DiAuto 的「Github社群官網」同一列同一句式；車機沒有瀏覽器時照既有行為把網址複製到剪貼簿。
-- 官網上的「下載 APK」直接指向 Release 資產 `chejiplay-1.0.apk`，與右上角紅點查的是同一個來源。
+- 官網上的「下載 APK」直接指向最新 Release 的資產（目前是 `chejiplay-1.1.apk`），與右上角紅點查的是同一個來源。
 
 ## 建置
 
@@ -189,7 +216,7 @@ DiPlay／DiAuto 各有一頁 GitHub Pages 社群官網，本專案同一個形�
 
 ```
 node build.cjs <versionName> <versionCode>
-# 例：node build.cjs 1.0 1
+# 例：node build.cjs 1.1 2
 ```
 
 腳本順序：`aapt2 compile`／`link` → `javac`（`-source 8 -target 8`，bootclasspath 用 android-34）→ `jar` → `d8`
@@ -205,7 +232,7 @@ node build.cjs <versionName> <versionCode>
 本 App 的每日檢查讀的是這個 repo 的 Releases，規則寫死在 `src/com/cheji/play/Core.java` 的 `Core.SELF`：
 
 - tag：`v<versionName>`（開頭的 `v` 會被折掉，比對用 `1.0` 這種形式）。
-- 資產檔名：**ASCII** 前綴 `chejiplay-` ＋ 版號 ＋ `.apk`，例如 `chejiplay-1.0.apk`。
+- 資產檔名：**ASCII** 前綴 `chejiplay-` ＋ 版號 ＋ `.apk`，例如 `chejiplay-1.1.apk`。
   Downloads 裡那個帶中文的檔名是給人的，Release 上的資產名稱是給程式讀的，兩者內容是同一個位元組序列。
 - 一個 Release 只放一支 APK；`draft` 的會被略過，`pre-release` 會被採納（跟 DiPlay 的習慣一致）。
 - 程式取的是清單裡**第一個**符合 `chejiplay-` 的資產（API 由新到舊回傳），比對方式是數字段落比較（`Core.cmpVersion`）。
@@ -219,3 +246,5 @@ badging、資源 ID、DEX 字串池、位元碼挖出來比對，加上翻譯覆
 快捷鈕那一列還有兩件事只有實機能回答：車機到底有沒有回報 Google Maps 的圖示（查不到就是內建圖釘，
 不會是空白），以及 Toast 在車機字體下放得下幾個字——訊息的長度是按 14sp 估算的（見「已從主畫面移除」
 那條註解的 px 數字），實機排版比這更寬或更窄都只能裝上去才看得出來。
+選 App 清單的搜尋框另外依賴車機自己的輸入法：中文輸入叫不叫得出鍵盤、鍵盤會不會蓋住清單，
+也只能裝上去才知道（清單高度已壓在畫面高的 46% 以內，對話框整體走 `ADJUST_PAN` 上移）。

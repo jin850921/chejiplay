@@ -319,6 +319,8 @@ public final class L {
         put(" 欄換下一個（目前是 ", " 栏换下一个（目前是 ", " → next app (currently ", " 欄を差し替え（現在 ",
                 " 다음 앱으로 교체 (현재 ");
         put("查不到可啟動的 App", "找不到可启动的应用", "No launchable apps", "起動できるアプリが見つかりません", "실행 가능한 앱 없음");
+        put("搜尋 App 名稱", "搜索 App 名称", "Search apps", "アプリ名を検索", "앱 이름 검색");
+        put("找不到符合的 App", "找不到匹配的应用", "No matching apps", "該当するアプリがありません", "일치하는 앱 없음");
         put("這台車機沒有回報任何「有主畫面圖示」的 App，", "这台车机没有报告任何「有主屏幕图标」的应用，",
                 "This head unit reported no apps with a home-screen icon, ",
                 "この車載機はホーム画面のアイコンを持つアプリを返さなかったため、", "이 차량이 홈 화면 아이콘이 있는 앱을 반환하지 않아 ");

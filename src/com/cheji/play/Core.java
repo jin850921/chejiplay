@@ -497,7 +497,7 @@ public final class Core {
                 c.setInstanceFollowRedirects(false);
                 c.setConnectTimeout(20000);
                 c.setReadTimeout(30000);
-                c.setRequestProperty("User-Agent", "ChejiPlay/1.0");
+                c.setRequestProperty("User-Agent", "ChejiPlay/1.1");
                 c.setRequestProperty("Accept", "*/*");
                 int code = c.getResponseCode();
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
