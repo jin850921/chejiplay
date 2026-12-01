@@ -69,7 +69,18 @@ public class MainActivity extends android.app.Activity {
     private TextView versionLine, footer, subtitle;
     private View menuDot;
     private boolean dark;
-    private boolean horizontal;
+    /** 手機尺度：卡片整組（圖塊、字級、內距、進度條、圓角）一起收，見 {@link #phoneScale()}。 */
+    private boolean compact;
+    /** 兩排各自上一輪排成幾欄，欄數沒變就不重排結構；0 代表還沒排過。 */
+    private final int[] lastCols = new int[] { 0, 0 };
+    /** 手機尺度的一格寬：360dp 的手機卡片區 324dp，(324－16)÷150＝2 欄；320dp 的窄機退回單欄。 */
+    private static final int CELL_PHONE_DP = 150;
+    /** 車機仍用 1.1(2) 那組數字：一格 240dp、圖塊 104dp、預設圖示 62dp。 */
+    private static final int CELL_HEAD_DP = 240;
+    private static final int TILE_PHONE_DP = 84;
+    private static final int GLYPH_PHONE_DP = 50;
+    /** 螢幕高度低於這個數字（橫式手機約 360dp）也算手機尺度，否則上下兩排全部要捲。 */
+    private static final int SHORT_SCREEN_DP = 480;
     /** 卡片剛重建過：下一遍 layout 一定要重排，不能只靠橫／直切換當觸發。 */
     private boolean layoutDirty;
     private boolean autoChecked;
@@ -100,6 +111,9 @@ public class MainActivity extends android.app.Activity {
         View root;
         TextView title, method, status;
         ProgressBar progress;
+        /** 色塊本身與它的品牌底色：手機尺度要連圓角一起縮，底色從 Mod／Shortcut 自己拿。 */
+        View tile;
+        int tileFill;
         /** 快捷鈕的圖塊，以及 item_module.xml 的預設尺寸——換成 App 自己的圖是滿版，還原預設時要用它收回來。 */
         ImageView glyph;
         int glyphW, glyphH;
@@ -155,7 +169,7 @@ public class MainActivity extends android.app.Activity {
 
         rebuildCards();
 
-        // 左上角 logo：色塊沿用 DiAuto 卡那對 navy，圓角比例也一致（26dp/104dp → 14dp/56dp）；商標是白圖，不随主題翻色。
+        // 左上角 logo：色塊沿用 DiAuto 卡那對 navy，圓角比例也一致（26dp/104dp → 14dp/56dp）；商標是白圖，不隨主題翻色。
         findViewById(R.id.logoBadge).setBackground(Core.Ui.shape(this,
                 dark ? Core.BRAND_NAVY_DARK : Core.BRAND_NAVY_LIGHT, 14,
                 Core.Ui.color(this, R.attr.cpOutline), Core.Ui.dp(this, 1)));
@@ -222,12 +236,21 @@ public class MainActivity extends android.app.Activity {
         splashBar = (ProgressBar) findViewById(R.id.splashBar);
         splashCar = findViewById(R.id.splashCar);
         splash = findViewById(R.id.splash);
+        /* 手機尺度：橫式手機可用高度常常不到 400dp，88dp 色塊＋27sp 標題＋330×116 的車加
+           排下来會把車身推出畫面，所以載入層這一組在手機上整組等比收小；車機數值不變。 */
+        final boolean phone = phoneScale();
+        sizeSplash(badge, phone ? 72 : 88, phone ? 72 : 88);
+        sizeSplash(findViewById(R.id.splashGlyph), phone ? 38 : 47, phone ? 43 : 53);
+        sizeSplash(splashBar, phone ? 200 : 230, -1);
+        sizeSplash(splashCar, phone ? 230 : 330, phone ? 81 : 116);
+        title.setTextSize(phone ? 22 : 27);
+        hint.setTextSize(phone ? 13 : 14);
         /** 入場時間軸的基準＝總長度扣掉最後的淡出；淡出之前所有元素都得到位。 */
         final int t = SPLASH_TOTAL_MS - SPLASH_FADE_MS;
 
         splash.setBackgroundColor(Core.Ui.color(this, R.attr.cpBg));
         badge.setBackground(Core.Ui.shape(this,
-                dark ? Core.BRAND_NAVY_DARK : Core.BRAND_NAVY_LIGHT, 22,
+                dark ? Core.BRAND_NAVY_DARK : Core.BRAND_NAVY_LIGHT, phone ? 18 : 22,
                 Core.Ui.color(this, R.attr.cpOutline), Core.Ui.dp(this, 1)));
         title.setTextColor(Core.Ui.color(this, R.attr.cpText));
         hint.setText(L.t("正在讀取車機上的安裝狀態"));
@@ -282,6 +305,21 @@ public class MainActivity extends android.app.Activity {
     }
 
     /** 首輪排版跑完就收，但一定讓動畫走完入場時間軸。 */
+    /** 載入層的尺寸一律以 dp 傳進來，-1 表示這一項維持 XML 的原值。 */
+    private void sizeSplash(View v, int wDp, int hDp) {
+        if (v == null) {
+            return;
+        }
+        ViewGroup.LayoutParams lp = v.getLayoutParams();
+        if (wDp > 0) {
+            lp.width = Core.Ui.dp(this, wDp);
+        }
+        if (hDp > 0) {
+            lp.height = Core.Ui.dp(this, hDp);
+        }
+        v.setLayoutParams(lp);
+    }
+
     private void scheduleSplashOut() {
         if (splash == null) {
             return;
@@ -442,7 +480,12 @@ public class MainActivity extends android.app.Activity {
         Core.Ui.bar(this, c.progress);
 
         Core.Ui.tile(this, c.root.findViewById(R.id.moduleTile), m.tile(dark));
+        c.tile = c.root.findViewById(R.id.moduleTile);
+        c.tileFill = m.tile(dark);
         ImageView glyph = (ImageView) c.root.findViewById(R.id.moduleGlyph);
+        c.glyph = glyph;
+        c.glyphW = glyph.getLayoutParams().width;
+        c.glyphH = glyph.getLayoutParams().height;
         if (m.brandGlyph) {
             glyph.setImageResource(m.glyphRes);
         } else {
@@ -540,6 +583,8 @@ public class MainActivity extends android.app.Activity {
         Core.Ui.bar(this, c.progress);
 
         Core.Ui.tile(this, c.root.findViewById(R.id.moduleTile), s.tile(dark));
+        c.tile = c.root.findViewById(R.id.moduleTile);
+        c.tileFill = s.tile(dark);
         ImageView glyph = (ImageView) c.root.findViewById(R.id.moduleGlyph);
         c.glyph = glyph;
         c.glyphW = glyph.getLayoutParams().width;
@@ -650,58 +695,160 @@ public class MainActivity extends android.app.Activity {
         }
     }
 
-    /** 兩排各自鋪：橫排時每排是自己一條水平列，窄畫面才整排往下堆。 */
+    /**
+     * 兩排各自鋪：一排幾個由「畫面寬 ÷ 一格寬」算出來，不是寫死的兩欄。
+     * 車機（1280×720）仍然是一排撐滿，手機直式自動變 2 欄、橫式變回一排，翻轉畫面走 recreate() 重算。
+     */
     private void applyLayout() {
         if (cards == null || cardHost.getWidth() <= 0) {
             return;
         }
-        boolean want = cardHost.getWidth() >= Core.Ui.dp(this, 720);
-        if (want != horizontal || layoutDirty) {
-            horizontal = want;
+        boolean now = phoneScale();
+        if (now != compact) {
+            compact = now;
+            layoutDirty = true;
+        }
+        int colsMod = columns(modRow.length);
+        int colsSc = columns(scRow.length);
+        if (layoutDirty || colsMod != lastCols[0] || colsSc != lastCols[1]) {
+            lastCols[0] = colsMod;
+            lastCols[1] = colsSc;
             layoutDirty = false;
-            layoutRow(modRow, want, 0);
-            layoutRow(scRow, want, 1);
+            applyChromeScale();
+            layoutRow(modRow, colsMod, 0);
+            layoutRow(scRow, colsSc, 1);
         }
         syncHeights(0, modRow);
         syncHeights(1, scRow);
     }
 
-    /** 一排自己排版：卡的寬度由這一排的卡數決定，不跟另一排共用同一個除數。 */
-    private void layoutRow(Card[] row, boolean want, int idx) {
+    /**
+     * 手機尺度的判準是螢幕本身，不是「這不是車機」：寬不到 600dp（直式手機）或高不到 480dp（橫式手機）。
+     * 1280×720 的車機兩個條件都不中，尺寸與 1.1(2) 完全相同。
+     */
+    private boolean phoneScale() {
+        android.content.res.Configuration cf = getResources().getConfiguration();
+        return cf.screenWidthDp < 600 || cf.screenHeightDp < SHORT_SCREEN_DP;
+    }
+
+    /** 欄數＝（卡片區寬－溝縫）÷ 一格寬，上限是這一排實際的卡數；一格寬見 CELL_PHONE_DP／CELL_HEAD_DP。 */
+    private int columns(int count) {
+        if (count <= 1) {
+            return Math.max(count, 1);
+        }
+        int cell = Core.Ui.dp(this, compact ? CELL_PHONE_DP : CELL_HEAD_DP);
+        return Math.max(1, Math.min(count, (hostContentWidth() - Core.Ui.dp(this, 16)) / cell));
+    }
+
+    /** cardHost 自己左右各有 18dp 內距，可用寬度要把它扣掉，否則計算會比實際多 36dp。 */
+    private int hostContentWidth() {
+        return cardHost.getWidth() - cardHost.getPaddingLeft() - cardHost.getPaddingRight();
+    }
+
+    /**
+     * 一排自己排版：多欄時把這一排切成幾個水平 lane，卡放進 lane；單欄時卡直接掛回 host，
+     * 與 1.1(2) 的堆疊結構完全相同。每次都重新掛，卡本身的狀態（文字、進度、動畫）跟著 view 走，不會重置。
+     */
+    private void layoutRow(Card[] row, int cols, int idx) {
         LinearLayout host = idx == 0 ? modHost : scHost;
-        host.setOrientation(want ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        int gap = Core.Ui.dp(this, 8);
-        int gapV = Core.Ui.dp(this, want ? 10 : 12);
-        for (Card c : row) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    want ? 0 : ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            lp.leftMargin = gap;
-            lp.rightMargin = gap;
-            lp.topMargin = gapV;
-            lp.bottomMargin = gapV;
-            c.root.setLayoutParams(lp);
-            c.root.setMinimumWidth(minCardWidth(cardHost.getWidth(), row.length, want));
-            // 兩排一起出現在同一螢幕時，卡的上下內距收緊，才不會把頁尾推出去。
-            c.root.setPadding(Core.Ui.dp(this, 20), Core.Ui.dp(this, want ? 20 : 34),
-                    Core.Ui.dp(this, 20), Core.Ui.dp(this, want ? 20 : 34));
+        host.setOrientation(LinearLayout.VERTICAL);
+        host.removeAllViews();
+        int side = Core.Ui.dp(this, 8);
+        int gapV = Core.Ui.dp(this, compact ? 7 : (cols > 1 ? 10 : 12));
+        int min = minCardWidth(hostContentWidth(), cols);
+        int padH = Core.Ui.dp(this, compact ? 12 : 20);
+        int padV = Core.Ui.dp(this, compact ? 14 : (cols > 1 ? 20 : 34));
+        for (int i = 0; i < row.length; i += cols) {
+            ViewGroup lane = host;
+            if (cols > 1) {
+                LinearLayout row2 = new LinearLayout(this);
+                row2.setOrientation(LinearLayout.HORIZONTAL);
+                row2.setBaselineAligned(false);
+                row2.setLayoutParams(new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                host.addView(row2);
+                lane = row2;
+            }
+            for (int j = i; j < Math.min(i + cols, row.length); j++) {
+                Card c = row[j];
+                ViewGroup.LayoutParams old = c.root.getLayoutParams();
+                LinearLayout.LayoutParams lp = old instanceof LinearLayout.LayoutParams
+                        ? new LinearLayout.LayoutParams(old)
+                        : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.width = cols > 1 ? 0 : ViewGroup.LayoutParams.WRAP_CONTENT;
+                lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                lp.weight = 1f;
+                lp.leftMargin = side;
+                lp.rightMargin = side;
+                lp.topMargin = gapV;
+                lp.bottomMargin = gapV;
+                c.root.setLayoutParams(lp);
+                c.root.setMinimumWidth(min);
+                c.root.setPadding(padH, padV, padH, padV);
+                applyScale(c);
+                lane.addView(c.root);
+            }
         }
         syncedH[idx] = 0;
     }
 
-    /** 橫排的寬度由畫面寬除以卡數決定：一排 3 張在最窄的車機上也排得下，寬螢幕仍撐到 240dp。 */
-    private int minCardWidth(int hostPx, int count, boolean row) {
-        int full = Core.Ui.dp(this, 240);
-        if (!row || count <= 0) {
-            return full;
+    /**
+     * 手機尺度下整張卡一起收：圖塊、預設圖示、字級、進度條、圓角用同一組數字，
+     * 否則名稱與狀態列在 170dp 寬的欄位裡會被截斷。車機那組數字就是 1.1(2) 的原值。
+     */
+    private void applyScale(Card c) {
+        int tile = Core.Ui.dp(this, compact ? TILE_PHONE_DP : 104);
+        ViewGroup.LayoutParams tlp = c.tile.getLayoutParams();
+        tlp.width = tile;
+        tlp.height = tile;
+        c.tile.setLayoutParams(tlp);
+        Core.Ui.tile(this, c.tile, c.tileFill, compact ? 21f : 26f);
+        c.glyphW = Core.Ui.dp(this, compact ? GLYPH_PHONE_DP : 62);
+        c.glyphH = c.glyphW;
+        if (c.sc != null) {
+            applyShortcutIcon(c);
+        } else {
+            ViewGroup.LayoutParams glp = c.glyph.getLayoutParams();
+            glp.width = c.glyphW;
+            glp.height = c.glyphH;
+            c.glyph.setLayoutParams(glp);
         }
-        int each = (hostPx - count * Core.Ui.dp(this, 16)) / count;
-        return Math.max(Core.Ui.dp(this, 150), Math.min(full, each));
+        c.title.setTextSize(compact ? 18 : 26);
+        c.title.setMaxLines(compact ? 2 : 1);
+        c.title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        c.method.setTextSize(compact ? 13 : 15);
+        c.status.setTextSize(compact ? 12 : 13);
+        ViewGroup.LayoutParams plp = c.progress.getLayoutParams();
+        plp.width = compact ? ViewGroup.LayoutParams.MATCH_PARENT : Core.Ui.dp(this, 180);
+        c.progress.setLayoutParams(plp);
     }
 
-    /** 同一排幾張卡必須讀起來是一樣高。 */
+    /** 車身線稿在手機直式幾乎占滿整幅寬、壓在頁尾文字底下，手機尺度先收小（比例 320:112 不變）。 */
+    private void applyChromeScale() {
+        View art = findViewById(R.id.artCar);
+        if (art == null) {
+            return;
+        }
+        ViewGroup.LayoutParams lp = art.getLayoutParams();
+        lp.width = Core.Ui.dp(this, compact ? 200 : 320);
+        lp.height = Core.Ui.dp(this, compact ? 70 : 112);
+        art.setLayoutParams(lp);
+    }
+
+    /** 一欄至少 CELL_* 寬，多出來的空間由權重撐；上限仍是原來那張卡的完整寬度。 */
+    private int minCardWidth(int hostPx, int cols) {
+        int full = Core.Ui.dp(this, compact ? 220 : 240);
+        if (cols <= 0) {
+            return full;
+        }
+        int each = (hostPx - cols * Core.Ui.dp(this, 16)) / cols;
+        return Math.max(Core.Ui.dp(this, compact ? 140 : 150), Math.min(full, each));
+    }
+
+    /** 同一排幾張卡必須讀起來是一樣高；單欄堆疊時各張自己長，不齊高。 */
     private void syncHeights(int idx, Card[] row) {
-        if (!horizontal || row.length < 2) {
+        if (lastCols[idx] <= 1 || row.length < 2) {
             for (Card c : row) {
                 c.root.setMinimumHeight(0);
             }

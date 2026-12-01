@@ -120,11 +120,28 @@ Android 車機用的 CarPlay／Android Auto 下載與啟動入口。一個離線
 - 過濾只動一個 `List<Integer> shown`（索引表），`names`／`pkgs` 兩條來源不動，
   所以點下去取的還是那支 App 現在的名字與套件名，跟畫面上列到第幾列無關。
 - 過濾完 `setSelection(0)` 回到第一列；一個都不剩時 `setEmptyView()` 顯示「找不到符合的 App」，不會是空白一格。
-- 清單高度 `min(400dp, 畫面高 × 0.46)`：再高的車機也不会把搜尋框與標題擠出畫面；
+- 清單高度 `min(400dp, 畫面高 × 0.46)`：再高的車機也不會把搜尋框與標題擠出畫面；
   鍵盤出現時對話框走 `SOFT_INPUT_ADJUST_PAN` 整層上移，固定高度的清單才不會被輸入法蓋住。
 - 每一列左邊還是那套 App 自己的圖示（`Core.appIcon()`），查得到圖、查不到名稱的欄位不會出現在這裡：
   `Core.launchableApps()` 只列 `CATEGORY_LAUNCHER` 有回報的 App，並把本 App 自己排除。
 
+## 手機直式／橫式自適應
+
+`1.1(2)` 以前只有一個二分條件：`cardHost.getWidth() >= dp(720)` 就橫排、否則直排堆疊。手機直式因此拿到車機尺寸的
+直排卡（一張約 330dp 高、名稱 `maxLines=1` 會鋸掉半個字）。現在改成**由寬度算欄數**，不是由「這是車機還是手機」算：
+
+- `columns(n) = max(1, min(n, (卡片區內容寬 − 溝縫) ÷ 一格寬))`；一格寬車機 `CELL_HEAD_DP=240`、手機 `CELL_PHONE_DP=150`，
+  上限是這一排實際有幾張卡。多欄時把這一排切成若干水平 `LinearLayout`（`setBaselineAligned(false)`），卡片 `width=0 weight=1`；
+  單欄時卡片直接掛回 host，結構與 `1.1(2)` 相同。
+- 卡片區內容寬走 `hostContentWidth()`＝`cardHost.getWidth()` 再扣掉它自己 18dp×2 的內距。**沒扣的話 360dp 的手機被算成單欄**，
+  這是量出來的，不是推的。
+- 手機尺度判準是螢幕尺寸不是裝置類別：`Configuration.screenWidthDp < 600 || screenHeightDp < 480`（`phoneScale()`）。
+  1280×720 的車機兩個條件都不中，**尺寸與 1.1(2) 完全相同**。
+- 命中時整組一起收（`applyScale()`）：圖塊 104→84dp、圓角 26→21dp、預設圖示 62→50dp、標題 26→18sp 且 `maxLines` 1→2、
+  內距 20/34→12/14dp、進度條 180dp→滿寬；車身線稿 320×112→200×70dp（比例不變，`applyChromeScale()`）；
+  載入動畫層也收（`sizeSplash()`，橫式手機可用高常不到 400dp）。
+- 名稱一律 `ellipsize=END`：車機維持單行，超長名稱變成「…」而不是鋸半字。
+- 轉向不靠 `configChanges`——activity 重建，`static boolean splashPlayed` 讓載入動畫不重播。
 ## 右上角選單的排序
 
 查詢 → 兩個社群專案 → 本 App 自己 → 設定類，一共 9 列：
@@ -144,7 +161,7 @@ Android 車機用的 CarPlay／Android Auto 下載與啟動入口。一個離線
 `自動／繁體中文／簡體中文／English／日本語／한국어`。選「自動」就照車機語系（zh-TW／zh-CN／en／ja／ko），
 換完立刻重繪畫面，不用重裝、不會掉設定。
 
-實作方式是 `src/com/cheji/play/L.java` 裡的一张字典：key 是繁中原文，後面四個欄位是四種語言的譯文。
+實作方式是 `src/com/cheji/play/L.java` 裡的一張字典：key 是繁中原文，後面四個欄位是四種語言的譯文。
 畫面所有顯示點走同一個 `L.t()`，所以：
 
 - 繁中模式是**原字串回傳**，日常用的那門語言不會被我改壞。
@@ -160,7 +177,7 @@ App 名稱、品牌名（車機Play／DiPlay／DiAuto）與車機上那套 App �
 
 ## 版號顯示
 
-已安裝的 APK 一律顯示成 `version_name(version_code)`，例如 `1.1(2)`。實作是 `Core.dispVersion()`，
+已安裝的 APK 一律顯示成 `version_name(version_code)`，例如 `1.1.1(3)`。實作是 `Core.dispVersion()`，
 畫面上 10 個顯示點都走它：兩排卡片的狀態列、快捷鈕卡片的狀態列、右上角選單的「下載 …」／「更新 …」列、
 檢查結果對話框、以及網站與功能說明頁那三組的狀態。
 
@@ -180,6 +197,7 @@ App 名稱、品牌名（車機Play／DiPlay／DiAuto）與車機上那套 App �
 | --- | --- |
 | `1.0(1)` | 初版：DiPlay／DiAuto 的下載與啟動、Google Maps 快捷鈕＋1–2 欄自訂快捷鈕、每日查版號只亮右上角紅點、五語介面、明暗主題、1.5 秒載入動畫。 |
 | `1.1(2)` | 選 App 的清單加上搜尋框（名稱與套件名都比對、打字即過濾、一個都不剩時有提示）；另修正 `Core.cmpVersion()` 的正負號方向（原本裝舊版時被判成「已是最新」），其餘功能與 `1.0(1)` 相同。 |
+| `1.1.1(3)` | 卡片依螢幕寬度自適應排版：手機直式一排兩張、橫式依寬度排，圖塊／字形／文字／內距／進度條整組縮，名稱過長改用省略號收尾；車機那一組 dp 數字不變，功能與 `1.1(2)` 相同。 |
 
 ## 免責
 
@@ -210,7 +228,7 @@ DiPlay／DiAuto 各有一頁 GitHub Pages 社群官網，本專案同一個形�
   之後改完 `docs/content.json` 跑一次 `node scripts/build_site.cjs`，push 到 `main` 官網就跟著更新。
 - **App 端同一個位置**：「網站與功能說明」頁裡「車機Play（本 App）」那組的第一列就是這個官網，
   跟 DiPlay／DiAuto 的「Github社群官網」同一列同一句式；車機沒有瀏覽器時照既有行為把網址複製到剪貼簿。
-- 官網上的「下載 APK」直接指向最新 Release 的資產（目前是 `chejiplay-1.1.apk`），與右上角紅點查的是同一個來源。
+- 官網上的「下載 APK」直接指向最新 Release 的資產（目前是 `chejiplay-1.1.1.apk`），與右上角紅點查的是同一個來源。
 
 ## 建置
 
@@ -218,7 +236,7 @@ DiPlay／DiAuto 各有一頁 GitHub Pages 社群官網，本專案同一個形�
 
 ```
 node build.cjs <versionName> <versionCode>
-# 例：node build.cjs 1.1 2
+# 例：node build.cjs 1.1.1 3
 ```
 
 腳本順序：`aapt2 compile`／`link` → `javac`（`-source 8 -target 8`，bootclasspath 用 android-34）→ `jar` → `d8`
@@ -234,7 +252,7 @@ node build.cjs <versionName> <versionCode>
 本 App 的每日檢查讀的是這個 repo 的 Releases，規則寫死在 `src/com/cheji/play/Core.java` 的 `Core.SELF`：
 
 - tag：`v<versionName>`（開頭的 `v` 會被折掉，比對用 `1.0` 這種形式）。
-- 資產檔名：**ASCII** 前綴 `chejiplay-` ＋ 版號 ＋ `.apk`，例如 `chejiplay-1.1.apk`。
+- 資產檔名：**ASCII** 前綴 `chejiplay-` ＋ 版號 ＋ `.apk`，例如 `chejiplay-1.1.1.apk`。
   Downloads 裡那個帶中文的檔名是給人的，Release 上的資產名稱是給程式讀的，兩者內容是同一個位元組序列。
 - 一個 Release 只放一支 APK；`draft` 的會被略過，`pre-release` 會被採納（跟 DiPlay 的習慣一致）。
 - 程式取的是清單裡**第一個**符合 `chejiplay-` 的資產（API 由新到舊回傳），比對方式是數字段落比較（`Core.cmpVersion`）。
@@ -253,3 +271,6 @@ badging、資源 ID、DEX 字串池、位元碼挖出來比對，加上翻譯覆
 「可更新」這條路徑一樣只有靜態證據：比對方向已用真的編譯產物跑過 12 條斷言（含同版、三段版號、
 1.9 對 1.10、查不到版號等邊界與反方向的正控制），新舊 APK 反彙編出來的 `cmpVersion` 只差兩條指令；
 但紅點亮不亮、覆寫安裝之後設定與快捷鈕會不會留著，仍要裝上車機才算數。
+手機自適應這條同樣只有靜態證據：把 Java 的 dp 常數鏡射成 CSS，用 headless Chrome 在 360×640、412×915、
+320×568、800×360、1280×720 五個畫面量 `scrollWidth`／`scrollHeight`，名稱截斷 0、車機那一格算出的欄數與 `1.1(2)` 相同；
+裝到實際手機或車機上仍未看過。

@@ -136,6 +136,8 @@ public final class Core {
      * 版號就是 tag（v1.0 → 1.0），跟 APK 自己的 versionName 用同一個 cmpVersion 比。
      */
     public static final String SELF_PKG = "com.cheji.play";
+    /** 所有對外連線共用的 User-Agent，發版時跟 versionName 一起 bump（連線那層拿不到 Context）。 */
+    public static final String UA = "ChejiPlay/1.1.1";
     public static final Source SELF = new Source("self", "車機Play",
             "https://api.github.com/repos/jin850921/chejiplay/releases",
             "chejiplay-",
@@ -501,7 +503,7 @@ public final class Core {
                 c.setInstanceFollowRedirects(false);
                 c.setConnectTimeout(20000);
                 c.setReadTimeout(30000);
-                c.setRequestProperty("User-Agent", "ChejiPlay/1.1");
+                c.setRequestProperty("User-Agent", UA);
                 c.setRequestProperty("Accept", "*/*");
                 int code = c.getResponseCode();
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
@@ -735,9 +737,14 @@ public final class Core {
         }
 
         public static void tile(Context c, android.view.View v, int fill) {
+            tile(c, v, fill, 26f);
+        }
+
+        /** 圓角要跟色塊一起縮：車機是 104dp 配 26dp，手機那顆 84dp 還用 26dp 會明顯過圓。 */
+        public static void tile(Context c, android.view.View v, int fill, float radiusDp) {
             GradientDrawable g = new GradientDrawable();
             g.setColor(fill);
-            g.setCornerRadius(dp(c, 26));
+            g.setCornerRadius(dp(c, radiusDp));
             g.setStroke(dp(c, 1), color(c, R.attr.cpOutline));
             v.setBackground(g);
         }

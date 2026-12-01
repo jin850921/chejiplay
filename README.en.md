@@ -8,7 +8,7 @@
 
 CarPlay and Android Auto, one tap on the head unit — A card-based download and launch hub: it fetches the newest DiPlay／DiAuto APKs, and once installed a card opens them straight away.
 
-[Download APK](https://github.com/jin850921/chejiplay/releases/download/v1.1/chejiplay-1.1.apk) ／ [Source on GitHub](https://github.com/jin850921/chejiplay) ／ [Releases](https://github.com/jin850921/chejiplay/releases)
+[Download APK](https://github.com/jin850921/chejiplay/releases/download/v1.1.1/chejiplay-1.1.1.apk) ／ [Source on GitHub](https://github.com/jin850921/chejiplay) ／ [Releases](https://github.com/jin850921/chejiplay/releases)
 
 No root, no ADB, no phone-side app.
 
@@ -20,7 +20,7 @@ The APK goes on the car, not on your phone. Pure Java and framework APIs: no Gra
 
 Install on the head unit, not on an iPhone or an Android phone. The app works offline; only the update check and the APK download need a network.
 
-1. While parked, download `chejiplay-1.1.apk` and open it with the head unit's own installer; installing APKs from other sources must be allowed.
+1. While parked, download `chejiplay-1.1.1.apk` and open it with the head unit's own installer; installing APKs from other sources must be allowed.
 2. Open 車機Play. The two rows of cards read the install state from the head unit directly.
 3. Add 車機Play to your head unit's boot-start list so this screen opens every time the display wakes. Where that list lives depends on the brand.
 4. Tap a card to enter CarPlay or Android Auto. If that project is not installed yet, the card downloads it first; long-press while downloading to cancel.
@@ -34,6 +34,7 @@ No ADB and no root are required. This app never modifies or repackages DiPlay／
 - The card is the action: not installed means download, installed means open. Long-press reveals cancel／change／remove.
 - A finished APK is handed to the head unit's own installer; nothing goes through an intermediate service.
 - The ⋮ menu has nine rows: check versions, three download sources, batch download, this app's update, shortcuts, the guide page, language and theme.
+- Cards lay out by screen width: two per row on a phone in portrait, as many as fit in landscape; icons and text scale down together and overlong names end with an ellipsis, while the head-unit layout stays as it was.
 
 ## Shortcuts and icons
 
@@ -61,9 +62,9 @@ Traditional Chinese, Simplified Chinese, English, Japanese and Korean, plus Auto
 
 ## Updates and signing
 
-Versions are always written as `version_name(version_code)`, for example 1.1(2).
+Versions are always written as `version_name(version_code)`, for example 1.1.1(3).
 
-- The daily check reads this repository's Releases: tag `v1.1`, asset `chejiplay-1.1.apk`.
+- The daily check reads this repository's Releases: tag `v1.1.1`, asset `chejiplay-1.1.1.apk`.
 - Checking only compares version numbers; it never installs. Downloads and updates always start from the ⋮ menu rows.
 - A new version must be signed with the same key or the head unit refuses the upgrade install. The key and its password file are not in this repository.
 - The batch row downloads DiPlay and DiAuto only; updating 車機Play is its own menu row.
@@ -83,6 +84,7 @@ No real car and no emulator were used during development. All verification is st
 - Whether your head unit reports Google Maps' own icon (when it does not, the card shows the built-in pin rather than a blank tile).
 - How many characters a toast fits in the head unit's font. Lengths are estimated at 14sp and every sentence is kept inside a width already known to fit.
 - The picker's search box relies on the head unit's own input method: whether a keyboard appears for Chinese input and whether it covers the list can only be seen on a real unit (the list is capped at 46% of screen height and the dialog pans above the keyboard).
+- The phone portrait and landscape layout was measured by mirroring the same dp constants into a browser (360×640, 412×915, 320×568 and 800×360 all fit every name), but installing it on a real phone or head unit is still unverified.
 
 When reporting a problem, include the head unit brand, DiLink／Android version, APK version and the time it happened.
 

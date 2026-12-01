@@ -8,7 +8,7 @@
 
 车机屏幕上的 CarPlay／Android Auto 入口 — 一个卡片式的下载与启动入口：抓 DiPlay／DiAuto 的最新版 APK，装好之后点一下就进入。
 
-[下载 APK](https://github.com/jin850921/chejiplay/releases/download/v1.1/chejiplay-1.1.apk) ／ [GitHub 源代码](https://github.com/jin850921/chejiplay) ／ [Releases](https://github.com/jin850921/chejiplay/releases)
+[下载 APK](https://github.com/jin850921/chejiplay/releases/download/v1.1.1/chejiplay-1.1.1.apk) ／ [GitHub 源代码](https://github.com/jin850921/chejiplay) ／ [Releases](https://github.com/jin850921/chejiplay/releases)
 
 不需要 root、不需要 ADB、不需要手机端 App。
 
@@ -20,7 +20,7 @@ APK 装在车机上，不是装在手机。纯 Java／framework 专案，没有 
 
 装在车机，不是装在 iPhone 或 Android 手机。整个 App 离线也能用，只有检查更新与下载 APK 需要网络。
 
-1. 停车时下载 `chejiplay-1.1.apk`，用车机自己的安装程序开启；车机要允许安装其他来源的 APK。
+1. 停车时下载 `chejiplay-1.1.1.apk`，用车机自己的安装程序开启；车机要允许安装其他来源的 APK。
 2. 打开「车机Play」，主画面两排卡片会直接读车机上的安装状态。
 3. 把「车机Play」加入车机的开机自启动清单，之后每次开车机屏幕就自动打开这里。清单的名称与位置依车机品牌不同。
 4. 点卡片就进入 CarPlay 或 Android Auto；那款还没装的话会先下载，下载中长按卡片可以取消。
@@ -34,6 +34,7 @@ APK 装在车机上，不是装在手机。纯 Java／framework 专案，没有 
 - 卡片本身就是动作：没装就下载，已装就开启；长按才出现取消下载／换 App／移除。
 - 下载好的 APK 交给车机自己的安装程序，不经过任何中间服务。
 - 右上角 ⋮ 一共 9 列：查版号、三个下载来源、批量下载、本 App 更新、快捷钮设置、说明页、语言、主题。
+- 卡片依屏幕宽度自适应排版：手机直式一排两张、横式依宽度排，图标与文字整组缩小，名称过长改用省略号收尾；车机的版面不变。
 
 ## 快捷钮与图示
 
@@ -61,9 +62,9 @@ APK 装在车机上，不是装在手机。纯 Java／framework 专案，没有 
 
 ## 更新与签名
 
-版号一律写成 `version_name(version_code)`，例如 1.1(2)。
+版号一律写成 `version_name(version_code)`，例如 1.1.1(3)。
 
-- 每日检查读的是这个 repo 的 Releases：tag `v1.1`、资产文件名 `chejiplay-1.1.apk`。
+- 每日检查读的是这个 repo 的 Releases：tag `v1.1.1`、资产文件名 `chejiplay-1.1.1.apk`。
 - 检查只查版号，不会自己安装；下载与更新一律从 ⋮ 菜单里那几列手动执行。
 - 换装新版必须用同一支签名密钥，否则车机会拒绝升级安装；密钥与密码档不放在 repo 里。
 - 「DiPlay＋DiAuto 两个都下载」是批次列，不含本 App；更新车机Play 是菜单里单独那列。
@@ -83,6 +84,7 @@ DiPlay 与 DiAuto 是独立的社群专案，本 App 只做「抓最新版 APK�
 - 车机到底有没有回报 Google Maps 自己的图示（查不到时那一格是内建图钉，不会变空白）。
 - 消息（Toast）在车机字体下放得下几个字——句子长度按 14sp 估算，每句都刻意留在已知放得下的宽度以内。
 - 选 App 清单的搜索框要靠车机自己的输入法：中文输入叫不叫得出键盘、键盘会不会盖住清单，都要实机才知道（清单高度已限制在画面的 46% 以内，并让对话框整体上推）。
+- 手机直式／横式的排版是把同一组 dp 常数镜像进浏览器量出来的（360×640、412×915、320×568、800×360 四个画面名称都不被截断），装到实际手机或车机上仍未验证。
 
 遇到问题请附车机品牌、DiLink／Android 版本、APK 版号与发生时间，开一个 issue。
 

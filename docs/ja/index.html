@@ -21,11 +21,11 @@
 <nav class="languages" aria-label="Language"><a href="../" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a></nav>
 </header>
 <section class="hero">
-<span class="badge">正式版 · <bdi>1.1</bdi></span>
+<span class="badge">正式版 · <bdi>1.1.1</bdi></span>
 <h1>カーナビ画面の<br>CarPlay／Android Auto 入口</h1>
 <p class="intro">カード形式のダウンロード＆起動アプリです。DiPlay／DiAuto の最新版 APK を取得し、インストール後はカードをタップするだけで始動します。</p>
 <div class="actions">
-<a class="button" href="https://github.com/jin850921/chejiplay/releases/download/v1.1/chejiplay-1.1.apk">APK をダウンロード <span aria-hidden="true">↓</span></a>
+<a class="button" href="https://github.com/jin850921/chejiplay/releases/download/v1.1.1/chejiplay-1.1.1.apk">APK をダウンロード <span aria-hidden="true">↓</span></a>
 <a class="button secondary" href="#s0">インストール手順</a>
 <a class="button secondary" href="https://github.com/jin850921/chejiplay">GitHub のソース</a>
 </div>
@@ -58,12 +58,12 @@ width="1316" height="812" loading="lazy" alt="起動アニメーションの 4 �
 <span class="eyebrow">01</span>
 <h2>カーナビにインストール</h2>
 <p>インストール先はカーナビ側です（iPhone や Android スマホではありません）。アプリ自体はオフラインでも使え、ネットワークが必要なのは更新確認と APK ダウンロードだけです。</p>
-<ol><li>停車中に <code>chejiplay-1.1.apk</code> をダウンロードし、カーナビ自身のインストーラーで開きます。他の出所からの APK インストールを許可してください。</li><li>「車機Play」を開くと、2 列のカードがカーナビ上のインストール状況を直接読み取ります。</li><li>「車機Play」を起動時自動スタートのリストに登録すると、画面が点くたびにこのページが開きます。名称と場所は車載メーカーによって異なります。</li><li>カードをタップすると CarPlay または Android Auto に入ります。未インストールの場合は先にダウンロードし、ダウンロード中に長押しすればキャンセルできます。</li></ol><p class="note">ADB も root も不要です。DiPlay／DiAuto の APK を改変したり再パッケージしたりすることはなく、ダウンロード先は常に相手 Releases の公式アセットです。</p>
+<ol><li>停車中に <code>chejiplay-1.1.1.apk</code> をダウンロードし、カーナビ自身のインストーラーで開きます。他の出所からの APK インストールを許可してください。</li><li>「車機Play」を開くと、2 列のカードがカーナビ上のインストール状況を直接読み取ります。</li><li>「車機Play」を起動時自動スタートのリストに登録すると、画面が点くたびにこのページが開きます。名称と場所は車載メーカーによって異なります。</li><li>カードをタップすると CarPlay または Android Auto に入ります。未インストールの場合は先にダウンロードし、ダウンロード中に長押しすればキャンセルできます。</li></ol><p class="note">ADB も root も不要です。DiPlay／DiAuto の APK を改変したり再パッケージしたりすることはなく、ダウンロード先は常に相手 Releases の公式アセットです。</p>
 </section><section class="card" id="s1">
 <span class="eyebrow">02</span>
 <h2>このアプリの役割</h2>
 
-<ul><li>ホームは 2 列のカード：上段に DiPlay（CarPlay）と DiAuto（Android Auto）、下段に Google Maps と、自分で選んだ 1〜2 個のアプリ。</li><li>GitHub Releases を 1 日 1 回チェックしますが、リマインダー画面は出しません。新版があっても ⋮ メニューに赤い点灯が出るだけです。</li><li>カード自体が操作です。未インストールならダウンロード、済みなら起動。長押しでキャンセル／差し替え／削除が出ます。</li><li>ダウンロードした APK はカーナビ自身のインストーラーに引き渡し、中継サービスは一切使いません。</li><li>⋮ メニューは全 9 行：バージョン確認、3 つのダウンロード元、まとめてダウンロード、本アプリの更新、ショートカット設定、説明ページ、言語、テーマ。</li></ul>
+<ul><li>ホームは 2 列のカード：上段に DiPlay（CarPlay）と DiAuto（Android Auto）、下段に Google Maps と、自分で選んだ 1〜2 個のアプリ。</li><li>GitHub Releases を 1 日 1 回チェックしますが、リマインダー画面は出しません。新版があっても ⋮ メニューに赤い点灯が出るだけです。</li><li>カード自体が操作です。未インストールならダウンロード、済みなら起動。長押しでキャンセル／差し替え／削除が出ます。</li><li>ダウンロードした APK はカーナビ自身のインストーラーに引き渡し、中継サービスは一切使いません。</li><li>⋮ メニューは全 9 行：バージョン確認、3 つのダウンロード元、まとめてダウンロード、本アプリの更新、ショートカット設定、説明ページ、言語、テーマ。</li><li>カードは画面幅に応じて並びます。スマホの縦画面では 1 列に 2 枚、横画面では幅に応じて並び、アイコンと文字はまとめて縮小、長い名前は省略記号で閉じます。カーナビのレイアウトはそのままです。</li></ul>
 </section><section class="card" id="s2">
 <span class="eyebrow">03</span>
 <h2>ショートカットとアイコン</h2>
@@ -82,8 +82,8 @@ width="1316" height="812" loading="lazy" alt="起動アニメーションの 4 �
 </section><section class="card" id="s5">
 <span class="eyebrow">06</span>
 <h2>更新と署名</h2>
-<p>バージョンは常に `version_name(version_code)` の形式で表記します。例：<bdi>1.1(2)</bdi>。</p>
-<ul><li>毎日チェックするのはこのリポジトリの Releases です。tag は <code>v1.1</code>、アセット名は <code>chejiplay-1.1.apk</code>。</li><li>チェックはバージョン番号の比較だけで、自動インストールはしません。ダウンロードも更新も ⋮ メニューの各行から手動で実行します。</li><li>新版への入れ替えは同じ署名鍵でなければカーナビがアップグレードを拒否します。鍵とパスワードファイルはリポジトリに含めません。</li><li>「DiPlay＋DiAuto をまとめてダウンロード」は 2 件のみで本アプリを含みません。車機Play の更新は別の行です。</li></ul>
+<p>バージョンは常に `version_name(version_code)` の形式で表記します。例：<bdi>1.1.1(3)</bdi>。</p>
+<ul><li>毎日チェックするのはこのリポジトリの Releases です。tag は <code>v1.1.1</code>、アセット名は <code>chejiplay-1.1.1.apk</code>。</li><li>チェックはバージョン番号の比較だけで、自動インストールはしません。ダウンロードも更新も ⋮ メニューの各行から手動で実行します。</li><li>新版への入れ替えは同じ署名鍵でなければカーナビがアップグレードを拒否します。鍵とパスワードファイルはリポジトリに含めません。</li><li>「DiPlay＋DiAuto をまとめてダウンロード」は 2 件のみで本アプリを含みません。車機Play の更新は別の行です。</li></ul>
 </section><section class="card" id="s6">
 <span class="eyebrow">07</span>
 <h2>上游（元プロジェクト）</h2>
@@ -93,7 +93,7 @@ width="1316" height="812" loading="lazy" alt="起動アニメーションの 4 �
 <span class="eyebrow">08</span>
 <h2>実車での未検証</h2>
 <p>開発中に実車にもシミュレータにも接続していません。検証はすべて静的です。署名済み APK から badging、リソース ID、DEX の文字列プールとバイトコードを取り出して比較し、翻訳カバレッジ確認と 1280×720 の比較図も生成しています。</p>
-<ul><li>実際の見た目、カーナビがインストール権限を出すか、各言語で行折り返し後の文字列長は、実機でしか確認できません。</li><li>カーナビが Google Maps 自身のアイコンを返すかどうか（返さない場合、そのカードは内蔵のピンになり、空白にはなりません）。</li><li>トーストがカーナビのフォントで何文字入るか。長さは 14sp で見積もり、既に入ることが分かっている幅以内に各文を抑えています。</li><li>一覧の検索欄はカーナビ自身の入力方式に依存します。日本語入力でキーボードが出るか、一覧を隠さないかは実機でしか確認できません（一覧の高さは画面の 46% 以内に抑え、ダイアログ全体をキーボード上に押し上げます）。</li></ul><p class="note">問題が起きたときは車載メーカー、DiLink／Android のバージョン、APK のバージョン、発生時刻を添えて issue を開いてください。</p>
+<ul><li>実際の見た目、カーナビがインストール権限を出すか、各言語で行折り返し後の文字列長は、実機でしか確認できません。</li><li>カーナビが Google Maps 自身のアイコンを返すかどうか（返さない場合、そのカードは内蔵のピンになり、空白にはなりません）。</li><li>トーストがカーナビのフォントで何文字入るか。長さは 14sp で見積もり、既に入ることが分かっている幅以内に各文を抑えています。</li><li>一覧の検索欄はカーナビ自身の入力方式に依存します。日本語入力でキーボードが出るか、一覧を隠さないかは実機でしか確認できません（一覧の高さは画面の 46% 以内に抑え、ダイアログ全体をキーボード上に押し上げます）。</li><li>スマホの縦／横レイアウトは同じ dp 定数をブラウザに鏡像して計測しました（360×640、412×915、320×568、800×360 の 4 画面いずれも名前が切れません）。実機へのインストールは未検証のままです。</li></ul><p class="note">問題が起きたときは車載メーカー、DiLink／Android のバージョン、APK のバージョン、発生時刻を添えて issue を開いてください。</p>
 <a href="https://github.com/jin850921/chejiplay/issues/new/choose" target="_blank" rel="noopener">問題を報告 ↗</a></section>
 <footer><nav><a href="https://github.com/jin850921/chejiplay">ソースコード</a><a href="https://github.com/jin850921/chejiplay/releases">Releases</a><a href="https://github.com/jin850921/chejiplay/issues">問題を報告</a><a href="https://github.com/jin850921/chejiplay/blob/main/README.ja.md">日本語 README</a></nav><p>車機Play は Apple、Google、BYD と一切関係のない独立したコミュニティプロジェクトです。DiPlay と DiAuto は GitHub 上の別プロジェクトで、本アプリは最新版 APK を取得して起動するだけを行い、ダウンロード先は常に相手 Releases の公式アセットです。CarPlay とそのアイコンは Apple Inc. に、Android Auto とそのアイコンは Google LLC に帰属します。</p></footer>
 </main></body></html>

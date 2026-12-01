@@ -21,11 +21,11 @@
 <nav class="languages" aria-label="Language"><a href="../" lang="zh-Hant" hreflang="zh-Hant">繁體中文（台灣）</a><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a></nav>
 </header>
 <section class="hero">
-<span class="badge">正式版 · <bdi>1.1</bdi></span>
+<span class="badge">正式版 · <bdi>1.1.1</bdi></span>
 <h1>车机屏幕上的<br>CarPlay／Android Auto 入口</h1>
 <p class="intro">一个卡片式的下载与启动入口：抓 DiPlay／DiAuto 的最新版 APK，装好之后点一下就进入。</p>
 <div class="actions">
-<a class="button" href="https://github.com/jin850921/chejiplay/releases/download/v1.1/chejiplay-1.1.apk">下载 APK <span aria-hidden="true">↓</span></a>
+<a class="button" href="https://github.com/jin850921/chejiplay/releases/download/v1.1.1/chejiplay-1.1.1.apk">下载 APK <span aria-hidden="true">↓</span></a>
 <a class="button secondary" href="#s0">安装步骤</a>
 <a class="button secondary" href="https://github.com/jin850921/chejiplay">GitHub 源代码</a>
 </div>
@@ -58,12 +58,12 @@ width="1316" height="812" loading="lazy" alt="载入动画的四个时间点（�
 <span class="eyebrow">01</span>
 <h2>装在车机上</h2>
 <p>装在车机，不是装在 iPhone 或 Android 手机。整个 App 离线也能用，只有检查更新与下载 APK 需要网络。</p>
-<ol><li>停车时下载 <code>chejiplay-1.1.apk</code>，用车机自己的安装程序开启；车机要允许安装其他来源的 APK。</li><li>打开「车机Play」，主画面两排卡片会直接读车机上的安装状态。</li><li>把「车机Play」加入车机的开机自启动清单，之后每次开车机屏幕就自动打开这里。清单的名称与位置依车机品牌不同。</li><li>点卡片就进入 CarPlay 或 Android Auto；那款还没装的话会先下载，下载中长按卡片可以取消。</li></ol><p class="note">本 App 不需要 ADB、不需要 root，也不修改、不重新打包 DiPlay／DiAuto 的 APK——下载位置永远是对方 Releases 的官方资产。</p>
+<ol><li>停车时下载 <code>chejiplay-1.1.1.apk</code>，用车机自己的安装程序开启；车机要允许安装其他来源的 APK。</li><li>打开「车机Play」，主画面两排卡片会直接读车机上的安装状态。</li><li>把「车机Play」加入车机的开机自启动清单，之后每次开车机屏幕就自动打开这里。清单的名称与位置依车机品牌不同。</li><li>点卡片就进入 CarPlay 或 Android Auto；那款还没装的话会先下载，下载中长按卡片可以取消。</li></ol><p class="note">本 App 不需要 ADB、不需要 root，也不修改、不重新打包 DiPlay／DiAuto 的 APK——下载位置永远是对方 Releases 的官方资产。</p>
 </section><section class="card" id="s1">
 <span class="eyebrow">02</span>
 <h2>这支 App 做什么</h2>
 
-<ul><li>主画面两排卡片：上排 DiPlay（CarPlay）与 DiAuto（Android Auto），下排是 Google Maps 快捷钮与你自己挑的 1–2 个 App。</li><li>每天检查一次 GitHub Releases 的最新版，不跳任何提醒画面；有新版只在右上角 ⋮ 亮起红点。</li><li>卡片本身就是动作：没装就下载，已装就开启；长按才出现取消下载／换 App／移除。</li><li>下载好的 APK 交给车机自己的安装程序，不经过任何中间服务。</li><li>右上角 ⋮ 一共 9 列：查版号、三个下载来源、批量下载、本 App 更新、快捷钮设置、说明页、语言、主题。</li></ul>
+<ul><li>主画面两排卡片：上排 DiPlay（CarPlay）与 DiAuto（Android Auto），下排是 Google Maps 快捷钮与你自己挑的 1–2 个 App。</li><li>每天检查一次 GitHub Releases 的最新版，不跳任何提醒画面；有新版只在右上角 ⋮ 亮起红点。</li><li>卡片本身就是动作：没装就下载，已装就开启；长按才出现取消下载／换 App／移除。</li><li>下载好的 APK 交给车机自己的安装程序，不经过任何中间服务。</li><li>右上角 ⋮ 一共 9 列：查版号、三个下载来源、批量下载、本 App 更新、快捷钮设置、说明页、语言、主题。</li><li>卡片依屏幕宽度自适应排版：手机直式一排两张、横式依宽度排，图标与文字整组缩小，名称过长改用省略号收尾；车机的版面不变。</li></ul>
 </section><section class="card" id="s2">
 <span class="eyebrow">03</span>
 <h2>快捷钮与图示</h2>
@@ -82,8 +82,8 @@ width="1316" height="812" loading="lazy" alt="载入动画的四个时间点（�
 </section><section class="card" id="s5">
 <span class="eyebrow">06</span>
 <h2>更新与签名</h2>
-<p>版号一律写成 `version_name(version_code)`，例如 <bdi>1.1(2)</bdi>。</p>
-<ul><li>每日检查读的是这个 repo 的 Releases：tag <code>v1.1</code>、资产文件名 <code>chejiplay-1.1.apk</code>。</li><li>检查只查版号，不会自己安装；下载与更新一律从 ⋮ 菜单里那几列手动执行。</li><li>换装新版必须用同一支签名密钥，否则车机会拒绝升级安装；密钥与密码档不放在 repo 里。</li><li>「DiPlay＋DiAuto 两个都下载」是批次列，不含本 App；更新车机Play 是菜单里单独那列。</li></ul>
+<p>版号一律写成 `version_name(version_code)`，例如 <bdi>1.1.1(3)</bdi>。</p>
+<ul><li>每日检查读的是这个 repo 的 Releases：tag <code>v1.1.1</code>、资产文件名 <code>chejiplay-1.1.1.apk</code>。</li><li>检查只查版号，不会自己安装；下载与更新一律从 ⋮ 菜单里那几列手动执行。</li><li>换装新版必须用同一支签名密钥，否则车机会拒绝升级安装；密钥与密码档不放在 repo 里。</li><li>「DiPlay＋DiAuto 两个都下载」是批次列，不含本 App；更新车机Play 是菜单里单独那列。</li></ul>
 </section><section class="card" id="s6">
 <span class="eyebrow">07</span>
 <h2>上游来源</h2>
@@ -93,7 +93,7 @@ width="1316" height="812" loading="lazy" alt="载入动画的四个时间点（�
 <span class="eyebrow">08</span>
 <h2>尚未装上车机验证</h2>
 <p>开发过程没有接过实车车机，也没有模拟器。所有验证都是静态的：从签好的 APK 挖出 badging、资源 ID、DEX 字符串池与位元码比对，加上翻译覆盖率检查与 1280×720 对照图。</p>
-<ul><li>实际外观、车机有没有给安装权、各语言换行之后的文字长度，都要装上车机才知道。</li><li>车机到底有没有回报 Google Maps 自己的图示（查不到时那一格是内建图钉，不会变空白）。</li><li>消息（Toast）在车机字体下放得下几个字——句子长度按 14sp 估算，每句都刻意留在已知放得下的宽度以内。</li><li>选 App 清单的搜索框要靠车机自己的输入法：中文输入叫不叫得出键盘、键盘会不会盖住清单，都要实机才知道（清单高度已限制在画面的 46% 以内，并让对话框整体上推）。</li></ul><p class="note">遇到问题请附车机品牌、DiLink／Android 版本、APK 版号与发生时间，开一个 issue。</p>
+<ul><li>实际外观、车机有没有给安装权、各语言换行之后的文字长度，都要装上车机才知道。</li><li>车机到底有没有回报 Google Maps 自己的图示（查不到时那一格是内建图钉，不会变空白）。</li><li>消息（Toast）在车机字体下放得下几个字——句子长度按 14sp 估算，每句都刻意留在已知放得下的宽度以内。</li><li>选 App 清单的搜索框要靠车机自己的输入法：中文输入叫不叫得出键盘、键盘会不会盖住清单，都要实机才知道（清单高度已限制在画面的 46% 以内，并让对话框整体上推）。</li><li>手机直式／横式的排版是把同一组 dp 常数镜像进浏览器量出来的（360×640、412×915、320×568、800×360 四个画面名称都不被截断），装到实际手机或车机上仍未验证。</li></ul><p class="note">遇到问题请附车机品牌、DiLink／Android 版本、APK 版号与发生时间，开一个 issue。</p>
 <a href="https://github.com/jin850921/chejiplay/issues/new/choose" target="_blank" rel="noopener">回报问题 ↗</a></section>
 <footer><nav><a href="https://github.com/jin850921/chejiplay">源代码</a><a href="https://github.com/jin850921/chejiplay/releases">Releases</a><a href="https://github.com/jin850921/chejiplay/issues">回报问题</a><a href="https://github.com/jin850921/chejiplay/blob/main/README.zh-CN.md">简体中文 README</a></nav><p>车机Play 是独立社群专案，与 Apple、Google、BYD 没有任何隶属关系。DiPlay、DiAuto 是 GitHub 上的独立社群专案，本 App 只负责抓最新版 APK 与开启，下载位置一律是对方 Releases 的官方资产。CarPlay 及其图示属 Apple Inc.，Android Auto 及其图示属 Google LLC。</p></footer>
 </main></body></html>
