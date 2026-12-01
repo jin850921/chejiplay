@@ -86,6 +86,11 @@ width="1316" height="812" loading="lazy" alt="起動アニメーションの 4 �
 <ul><li>毎日チェックするのはこのリポジトリの Releases です。tag は <code>v1.1</code>、アセット名は <code>chejiplay-1.1.apk</code>。</li><li>チェックはバージョン番号の比較だけで、自動インストールはしません。ダウンロードも更新も ⋮ メニューの各行から手動で実行します。</li><li>新版への入れ替えは同じ署名鍵でなければカーナビがアップグレードを拒否します。鍵とパスワードファイルはリポジトリに含めません。</li><li>「DiPlay＋DiAuto をまとめてダウンロード」は 2 件のみで本アプリを含みません。車機Play の更新は別の行です。</li></ul>
 </section><section class="card" id="s6">
 <span class="eyebrow">07</span>
+<h2>上游（元プロジェクト）</h2>
+<p>DiPlay と DiAuto は独立したコミュニティプロジェクトです。本アプリは「最新版 APK を取得して開く」だけをしており、ダウンロード先は常に各プロジェクト自身の GitHub Releases の公式アセットで、APK の改変や再パッケージはしません。</p>
+
+<p><a href="https://github.com/shihabal3amri/DiPlay" target="_blank" rel="noopener">DiPlay のソース ↗</a>　<a href="https://github.com/shihabal3amri/DiAuto" target="_blank" rel="noopener">DiAuto のソース ↗</a></p></section><section class="card" id="s7">
+<span class="eyebrow">08</span>
 <h2>実車での未検証</h2>
 <p>開発中に実車にもシミュレータにも接続していません。検証はすべて静的です。署名済み APK から badging、リソース ID、DEX の文字列プールとバイトコードを取り出して比較し、翻訳カバレッジ確認と 1280×720 の比較図も生成しています。</p>
 <ul><li>実際の見た目、カーナビがインストール権限を出すか、各言語で行折り返し後の文字列長は、実機でしか確認できません。</li><li>カーナビが Google Maps 自身のアイコンを返すかどうか（返さない場合、そのカードは内蔵のピンになり、空白にはなりません）。</li><li>トーストがカーナビのフォントで何文字入るか。長さは 14sp で見積もり、既に入ることが分かっている幅以内に各文を抑えています。</li><li>一覧の検索欄はカーナビ自身の入力方式に依存します。日本語入力でキーボードが出るか、一覧を隠さないかは実機でしか確認できません（一覧の高さは画面の 46% 以内に抑え、ダイアログ全体をキーボード上に押し上げます）。</li></ul><p class="note">問題が起きたときは車載メーカー、DiLink／Android のバージョン、APK のバージョン、発生時刻を添えて issue を開いてください。</p>

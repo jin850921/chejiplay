@@ -68,6 +68,13 @@ APK 装在车机上，不是装在手机。纯 Java／framework 专案，没有 
 - 换装新版必须用同一支签名密钥，否则车机会拒绝升级安装；密钥与密码档不放在 repo 里。
 - 「DiPlay＋DiAuto 两个都下载」是批次列，不含本 App；更新车机Play 是菜单里单独那列。
 
+## 上游来源
+
+DiPlay 与 DiAuto 是独立的社群专案，本 App 只做「抓最新版 APK＋开启」：下载位置永远是对方 GitHub Releases 的官方资产，不修改也不重新打包它们的 APK。
+
+- [DiPlay 来源网址](https://github.com/shihabal3amri/DiPlay)
+- [DiAuto 来源网址](https://github.com/shihabal3amri/DiAuto)
+
 ## 尚未装上车机验证
 
 开发过程没有接过实车车机，也没有模拟器。所有验证都是静态的：从签好的 APK 挖出 badging、资源 ID、DEX 字符串池与位元码比对，加上翻译覆盖率检查与 1280×720 对照图。

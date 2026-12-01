@@ -183,7 +183,9 @@ App 名稱、品牌名（車機Play／DiPlay／DiAuto）與車機上那套 App �
 
 ## 免責
 
-DiPlay、DiAuto 是 GitHub 上的獨立社群專案，本 App 與 Apple、Google、BYD 沒有任何隸屬關係，
+DiPlay、DiAuto 是 GitHub 上的獨立社群專案，來源網址分別是
+<https://github.com/shihabal3amri/DiPlay> 與 <https://github.com/shihabal3amri/DiAuto>
+（官網五語頁面與 App 內「網站與功能說明」頁都列了這兩條）。本 App 與 Apple、Google、BYD 沒有任何隸屬關係，
 也不修改、不重新打包它們的 APK——下載位置永遠是對方 Releases 的官方資產。
 兩個專案以 BYD 車機為主力，其他品牌不保證可用。
 

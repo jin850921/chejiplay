@@ -86,6 +86,11 @@ width="1316" height="812" loading="lazy" alt="로딩 애니메이션의 네 시�
 <ul><li>매일 확인하는 곳은 이 저장소의 Releases입니다. tag는 <code>v1.1</code>, 자산 이름은 <code>chejiplay-1.1.apk</code>.</li><li>확인은 버전 번호만 비교하고 스스로 설치하지 않습니다. 다운로드와 업데이트는 모두 ⋮ 메뉴의 행에서 직접 실행합니다.</li><li>새 버전으로 갈아타려면 같은 서명 키를 써야 합니다. 다르면 헤드유닛이 업그레이드 설치를 거부합니다. 키와 비밀번호 파일은 저장소에 두지 않습니다.</li><li>「DiPlay＋DiAuto 모두 다운로드」는 묶음 행이며 이 앱을 포함하지 않습니다. 車機Play 업데이트는 별도의 행입니다.</li></ul>
 </section><section class="card" id="s6">
 <span class="eyebrow">07</span>
+<h2>업스트림 프로젝트</h2>
+<p>DiPlay와 DiAuto는 독립 커뮤니티 프로젝트입니다. 이 앱은「최신 APK를 받아서 여는」일만 하며, 다운로드 위치는 항상 각 프로젝트 GitHub Releases의 공식 자산입니다. APK를 수정하거나 재포장하지 않습니다.</p>
+
+<p><a href="https://github.com/shihabal3amri/DiPlay" target="_blank" rel="noopener">DiPlay 소스 ↗</a>　<a href="https://github.com/shihabal3amri/DiAuto" target="_blank" rel="noopener">DiAuto 소스 ↗</a></p></section><section class="card" id="s7">
+<span class="eyebrow">08</span>
 <h2>실차 검증은 아직</h2>
 <p>개발 중에 실제 차량이나 에뮬레이터에 연결해 보지 않았습니다. 검증은 모두 정적입니다. 서명된 APK에서 badging, 리소스 ID, DEX 문자열 풀과 바이트코드를 뽑아 비교하고, 번역 커버리지 검사와 1280×720 비교 그림을 함께 확인했습니다.</p>
 <ul><li>실제 모습, 헤드유닛이 설치 권한을 주는지, 언어별로 줄바꿈 뒤 문자열 길이는 차량에 설치해 봐야 알 수 있습니다.</li><li>헤드유닛이 Google Maps 자신의 아이콘을 알려주는지 (알려주지 않으면 그 카드는 내장 핀으로 표시되고 빈칸이 되지는 않습니다).</li><li>Toast 문장이 헤드유닛 글꼴에서 몇 글자까지 들어가는지. 길이는 14sp로 계산해 이미 들어가는 폭이 확인된 너비 안에 각 문장을 맞춰 두었습니다.</li><li>선택 목록의 검색창은 차량 자체 입력 방식에 좌우됩니다. 한글 입력에 키보드가 나타나는지, 키보드가 목록을 가리지 않는지는 실차에서만 확인할 수 있습니다 (목록 높이는 화면의 46% 이내로 제한하고 대화상자 전체를 키보드 위로 밀어 올립니다).</li></ul><p class="note">문제가 생기면 헤드유닛 브랜드, DiLink／Android 버전, APK 버전, 발생 시각을 적어 issue를 열어 주십시오.</p>

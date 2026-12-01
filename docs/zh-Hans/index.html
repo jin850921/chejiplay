@@ -86,6 +86,11 @@ width="1316" height="812" loading="lazy" alt="载入动画的四个时间点（�
 <ul><li>每日检查读的是这个 repo 的 Releases：tag <code>v1.1</code>、资产文件名 <code>chejiplay-1.1.apk</code>。</li><li>检查只查版号，不会自己安装；下载与更新一律从 ⋮ 菜单里那几列手动执行。</li><li>换装新版必须用同一支签名密钥，否则车机会拒绝升级安装；密钥与密码档不放在 repo 里。</li><li>「DiPlay＋DiAuto 两个都下载」是批次列，不含本 App；更新车机Play 是菜单里单独那列。</li></ul>
 </section><section class="card" id="s6">
 <span class="eyebrow">07</span>
+<h2>上游来源</h2>
+<p>DiPlay 与 DiAuto 是独立的社群专案，本 App 只做「抓最新版 APK＋开启」：下载位置永远是对方 GitHub Releases 的官方资产，不修改也不重新打包它们的 APK。</p>
+
+<p><a href="https://github.com/shihabal3amri/DiPlay" target="_blank" rel="noopener">DiPlay 来源网址 ↗</a>　<a href="https://github.com/shihabal3amri/DiAuto" target="_blank" rel="noopener">DiAuto 来源网址 ↗</a></p></section><section class="card" id="s7">
+<span class="eyebrow">08</span>
 <h2>尚未装上车机验证</h2>
 <p>开发过程没有接过实车车机，也没有模拟器。所有验证都是静态的：从签好的 APK 挖出 badging、资源 ID、DEX 字符串池与位元码比对，加上翻译覆盖率检查与 1280×720 对照图。</p>
 <ul><li>实际外观、车机有没有给安装权、各语言换行之后的文字长度，都要装上车机才知道。</li><li>车机到底有没有回报 Google Maps 自己的图示（查不到时那一格是内建图钉，不会变空白）。</li><li>消息（Toast）在车机字体下放得下几个字——句子长度按 14sp 估算，每句都刻意留在已知放得下的宽度以内。</li><li>选 App 清单的搜索框要靠车机自己的输入法：中文输入叫不叫得出键盘、键盘会不会盖住清单，都要实机才知道（清单高度已限制在画面的 46% 以内，并让对话框整体上推）。</li></ul><p class="note">遇到问题请附车机品牌、DiLink／Android 版本、APK 版号与发生时间，开一个 issue。</p>

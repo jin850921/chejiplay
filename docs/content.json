@@ -107,6 +107,14 @@
           ]
         },
         {
+          "h": "上游來源",
+          "lead": "DiPlay 與 DiAuto 是獨立的社群專案，本 App 只做「抓最新版 APK＋開啟」：下載位置永遠是對方 GitHub Releases 的官方資產，不修改也不重新打包它們的 APK。",
+          "links": [
+            { "t": "DiPlay 來源網址", "u": "https://github.com/shihabal3amri/DiPlay" },
+            { "t": "DiAuto 來源網址", "u": "https://github.com/shihabal3amri/DiAuto" }
+          ]
+        },
+        {
           "h": "尚未裝上車機驗證",
           "lead": "開發過程沒有接過實車車機，也沒有模擬器。所有驗證都是靜態的：從簽好的 APK 挖出 badging、資源 ID、DEX 字串池與位元碼比對，加上翻譯覆蓋率檢查與 1280×720 對照圖。",
           "items": [
@@ -216,6 +224,14 @@
             "检查只查版号，不会自己安装；下载与更新一律从 ⋮ 菜单里那几列手动执行。",
             "换装新版必须用同一支签名密钥，否则车机会拒绝升级安装；密钥与密码档不放在 repo 里。",
             "「DiPlay＋DiAuto 两个都下载」是批次列，不含本 App；更新车机Play 是菜单里单独那列。"
+          ]
+        },
+        {
+          "h": "上游来源",
+          "lead": "DiPlay 与 DiAuto 是独立的社群专案，本 App 只做「抓最新版 APK＋开启」：下载位置永远是对方 GitHub Releases 的官方资产，不修改也不重新打包它们的 APK。",
+          "links": [
+            { "t": "DiPlay 来源网址", "u": "https://github.com/shihabal3amri/DiPlay" },
+            { "t": "DiAuto 来源网址", "u": "https://github.com/shihabal3amri/DiAuto" }
           ]
         },
         {
@@ -331,6 +347,14 @@
           ]
         },
         {
+          "h": "Upstream sources",
+          "lead": "DiPlay and DiAuto are independent community projects. This app only fetches the newest APK and opens it: downloads always come straight from each project's own GitHub Releases, and their APKs are never modified or repackaged.",
+          "links": [
+            { "t": "DiPlay source", "u": "https://github.com/shihabal3amri/DiPlay" },
+            { "t": "DiAuto source", "u": "https://github.com/shihabal3amri/DiAuto" }
+          ]
+        },
+        {
           "h": "Not yet verified on a head unit",
           "lead": "No real car and no emulator were used during development. All verification is static: badging, resource IDs, the DEX string pool and bytecode are read back out of the signed APK, plus a translation-coverage check and 1280×720 reference renders.",
           "items": [
@@ -443,6 +467,14 @@
           ]
         },
         {
+          "h": "上游（元プロジェクト）",
+          "lead": "DiPlay と DiAuto は独立したコミュニティプロジェクトです。本アプリは「最新版 APK を取得して開く」だけをしており、ダウンロード先は常に各プロジェクト自身の GitHub Releases の公式アセットで、APK の改変や再パッケージはしません。",
+          "links": [
+            { "t": "DiPlay のソース", "u": "https://github.com/shihabal3amri/DiPlay" },
+            { "t": "DiAuto のソース", "u": "https://github.com/shihabal3amri/DiAuto" }
+          ]
+        },
+        {
           "h": "実車での未検証",
           "lead": "開発中に実車にもシミュレータにも接続していません。検証はすべて静的です。署名済み APK から badging、リソース ID、DEX の文字列プールとバイトコードを取り出して比較し、翻訳カバレッジ確認と 1280×720 の比較図も生成しています。",
           "items": [
@@ -552,6 +584,14 @@
             "확인은 버전 번호만 비교하고 스스로 설치하지 않습니다. 다운로드와 업데이트는 모두 ⋮ 메뉴의 행에서 직접 실행합니다.",
             "새 버전으로 갈아타려면 같은 서명 키를 써야 합니다. 다르면 헤드유닛이 업그레이드 설치를 거부합니다. 키와 비밀번호 파일은 저장소에 두지 않습니다.",
             "「DiPlay＋DiAuto 모두 다운로드」는 묶음 행이며 이 앱을 포함하지 않습니다. 車機Play 업데이트는 별도의 행입니다."
+          ]
+        },
+        {
+          "h": "업스트림 프로젝트",
+          "lead": "DiPlay와 DiAuto는 독립 커뮤니티 프로젝트입니다. 이 앱은「최신 APK를 받아서 여는」일만 하며, 다운로드 위치는 항상 각 프로젝트 GitHub Releases의 공식 자산입니다. APK를 수정하거나 재포장하지 않습니다.",
+          "links": [
+            { "t": "DiPlay 소스", "u": "https://github.com/shihabal3amri/DiPlay" },
+            { "t": "DiAuto 소스", "u": "https://github.com/shihabal3amri/DiAuto" }
           ]
         },
         {

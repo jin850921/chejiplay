@@ -27,7 +27,7 @@ const shots = C.shots.map((file) => Object.assign({ file }, pngSize(path.join(SI
 const langs = C.langs;
 const KEYS = ['title', 'meta', 'brandSub', 'badge', 'h1', 'intro', 'ctaDownload', 'ctaInstall', 'ctaRepo',
   'promise', 'note', 'scope', 'galleryHeading', 'footnote', 'readmeSite', 'readmeBuild', 'footer'];
-const SECTION_KEYS = ['h', 'lead', 'items', 'tail', 'linkText'];
+const SECTION_KEYS = ['h', 'lead', 'items', 'tail', 'linkText', 'links'];
 
 function parityCheck() {
   const base = langs[0];
@@ -41,7 +41,7 @@ function parityCheck() {
         const has = (x) => x !== undefined && x !== null && x !== '' && (!Array.isArray(x) || x.length);
         if (has(s[k]) !== has(b[k])) throw new Error(l.code + ' 段落 ' + i + ' 的 ' + k + ' 有無不一致');
       }
-      if (s.items.length !== b.items.length) throw new Error(l.code + ' 段落 ' + i + ' 條目數不符');
+      if ((s.items || []).length !== (b.items || []).length) throw new Error(l.code + ' 段落 ' + i + ' 條目數不符');
     });
   }
 }
@@ -107,15 +107,16 @@ width="${s.w}" height="${s.h}" loading="lazy" alt="${esc(l.shotCaps[i])}"></a>
 
 function sections(l) {
   return l.sections.map((s, i) => {
-    const list = s.items.map((t) => `<li>${t}</li>`).join('');
+    const list = (s.items || []).map((t) => `<li>${t}</li>`).join('');
     const kind = s.ordered ? 'ol' : 'ul';
     const link = s.linkText ? `<a href="${s.link}" target="_blank" rel="noopener">${esc(s.linkText)} ↗</a>` : '';
+    const srcs = (s.links || []).map((f) => `<a href="${f.u}" target="_blank" rel="noopener">${esc(f.t)} ↗</a>`).join('　');
     return `<section class="card" id="s${i}"${i === 0 ? ' style="scroll-margin-top:12px"' : ''}>
 <span class="eyebrow">${String(i + 1).padStart(2, '0')}</span>
 <h2>${s.h}</h2>
 ${s.lead ? `<p>${s.lead}</p>` : ''}
 ${list ? `<${kind}>${list}</${kind}>` : ''}${s.tail ? `<p class="note">${s.tail}</p>` : ''}
-${link}</section>`;
+${srcs ? `<p>${srcs}</p>` : ''}${link}</section>`;
   }).join('');
 }
 
@@ -148,8 +149,10 @@ function readme(l) {
     shots.map((s, i) => `- [${md(l.shotCaps[i])}](docs/screenshots/${encodeURI(s.file)})`).join('\n') +
     `\n\n${md(l.footnote)}\n`;
   const body = l.sections.map((s) => {
-    const list = s.items.map((t, i) => `${s.ordered ? String(i + 1) + '.' : '-'} ${md(t)}`).join('\n');
+    const list = (s.items || []).map((t, i) => `${s.ordered ? String(i + 1) + '.' : '-'} ${md(t)}`).join('\n');
+    const srcs = (s.links || []).map((f) => `- [${f.t}](${f.u})`).join('\n');
     return `## ${md(s.h)}\n\n${s.lead ? md(s.lead) + '\n\n' : ''}${list}` +
+      (srcs ? `${list ? '\n\n' : ''}${srcs}` : '') +
       (s.tail ? `\n\n${md(s.tail)}` : '') + (s.linkText ? `\n\n[${s.linkText}](${s.link})` : '');
   }).join('\n\n');
   return `<img src="docs/icon.png" width="72" height="72" alt="${esc(C.project)}">

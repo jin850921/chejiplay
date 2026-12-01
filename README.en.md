@@ -68,6 +68,13 @@ Versions are always written as `version_name(version_code)`, for example 1.1(2).
 - A new version must be signed with the same key or the head unit refuses the upgrade install. The key and its password file are not in this repository.
 - The batch row downloads DiPlay and DiAuto only; updating 車機Play is its own menu row.
 
+## Upstream sources
+
+DiPlay and DiAuto are independent community projects. This app only fetches the newest APK and opens it: downloads always come straight from each project's own GitHub Releases, and their APKs are never modified or repackaged.
+
+- [DiPlay source](https://github.com/shihabal3amri/DiPlay)
+- [DiAuto source](https://github.com/shihabal3amri/DiAuto)
+
 ## Not yet verified on a head unit
 
 No real car and no emulator were used during development. All verification is static: badging, resource IDs, the DEX string pool and bytecode are read back out of the signed APK, plus a translation-coverage check and 1280×720 reference renders.

@@ -86,6 +86,11 @@ width="1316" height="812" loading="lazy" alt="Four moments of the launch animati
 <ul><li>The daily check reads this repository's Releases: tag <code>v1.1</code>, asset <code>chejiplay-1.1.apk</code>.</li><li>Checking only compares version numbers; it never installs. Downloads and updates always start from the ⋮ menu rows.</li><li>A new version must be signed with the same key or the head unit refuses the upgrade install. The key and its password file are not in this repository.</li><li>The batch row downloads DiPlay and DiAuto only; updating 車機Play is its own menu row.</li></ul>
 </section><section class="card" id="s6">
 <span class="eyebrow">07</span>
+<h2>Upstream sources</h2>
+<p>DiPlay and DiAuto are independent community projects. This app only fetches the newest APK and opens it: downloads always come straight from each project's own GitHub Releases, and their APKs are never modified or repackaged.</p>
+
+<p><a href="https://github.com/shihabal3amri/DiPlay" target="_blank" rel="noopener">DiPlay source ↗</a>　<a href="https://github.com/shihabal3amri/DiAuto" target="_blank" rel="noopener">DiAuto source ↗</a></p></section><section class="card" id="s7">
+<span class="eyebrow">08</span>
 <h2>Not yet verified on a head unit</h2>
 <p>No real car and no emulator were used during development. All verification is static: badging, resource IDs, the DEX string pool and bytecode are read back out of the signed APK, plus a translation-coverage check and 1280×720 reference renders.</p>
 <ul><li>Real appearance, whether the head unit grants the install permission, and how long each translated line wraps - all of that needs a vehicle.</li><li>Whether your head unit reports Google Maps' own icon (when it does not, the card shows the built-in pin rather than a blank tile).</li><li>How many characters a toast fits in the head unit's font. Lengths are estimated at 14sp and every sentence is kept inside a width already known to fit.</li><li>The picker's search box relies on the head unit's own input method: whether a keyboard appears for Chinese input and whether it covers the list can only be seen on a real unit (the list is capped at 46% of screen height and the dialog pans above the keyboard).</li></ul><p class="note">When reporting a problem, include the head unit brand, DiLink／Android version, APK version and the time it happened.</p>

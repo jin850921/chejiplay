@@ -68,6 +68,13 @@ ADB와 root가 필요 없습니다. DiPlay／DiAuto의 APK를 수정하거나 �
 - 새 버전으로 갈아타려면 같은 서명 키를 써야 합니다. 다르면 헤드유닛이 업그레이드 설치를 거부합니다. 키와 비밀번호 파일은 저장소에 두지 않습니다.
 - 「DiPlay＋DiAuto 모두 다운로드」는 묶음 행이며 이 앱을 포함하지 않습니다. 車機Play 업데이트는 별도의 행입니다.
 
+## 업스트림 프로젝트
+
+DiPlay와 DiAuto는 독립 커뮤니티 프로젝트입니다. 이 앱은「최신 APK를 받아서 여는」일만 하며, 다운로드 위치는 항상 각 프로젝트 GitHub Releases의 공식 자산입니다. APK를 수정하거나 재포장하지 않습니다.
+
+- [DiPlay 소스](https://github.com/shihabal3amri/DiPlay)
+- [DiAuto 소스](https://github.com/shihabal3amri/DiAuto)
+
 ## 실차 검증은 아직
 
 개발 중에 실제 차량이나 에뮬레이터에 연결해 보지 않았습니다. 검증은 모두 정적입니다. 서명된 APK에서 badging, 리소스 ID, DEX 문자열 풀과 바이트코드를 뽑아 비교하고, 번역 커버리지 검사와 1280×720 비교 그림을 함께 확인했습니다.
